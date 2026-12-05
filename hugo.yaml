@@ -10,8 +10,11 @@ params:
   mainSections:
     - post
 
+
+
   article:
     list:
       showTags: true
 
   customSCSS: ["scss/custom.scss"]
+

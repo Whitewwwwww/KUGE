@@ -1,0 +1,155 @@
+{{ $reviews := .Site.Data.trpg_reviews }}
+
+<section class="widget">
+    <h2 class="widget-title section-title">跑团模组评价</h2>
+    
+    <div class="trpg-review-list">
+        {{ range $reviews }}
+        <div class="trpg-review-card">
+            <!-- 头部：模组名与评分 -->
+            <div class="trpg-review-header">
+                <span class="trpg-title">{{ .name }}</span>
+                <span class="trpg-rating">⭐ {{ .rating }}</span>
+            </div>
+            
+            <!-- 标签区 -->
+            <div class="trpg-tags">
+                <span class="trpg-tag system-tag">{{ .system }}</span>
+                {{ if eq .perspective "KP" }}
+                    <span class="trpg-tag persp-kp">主持人侧</span>
+                {{ else if eq .perspective "PL" }}
+                    <span class="trpg-tag persp-pl">玩家侧</span>
+                {{ else }}
+                    <span class="trpg-tag persp-both">双视角</span>
+                {{ end }}
+            </div>
+            
+            <!-- 无剧透短评（直接显示） -->
+           <div class="trpg-summary">
+    {{ .summary | markdownify }}
+</div>
+
+
+            <!-- 如果有剧透内容，才显示折叠框 -->
+            {{ if .spoiler }}
+            <details class="trpg-details">
+                <summary>⚠️ 展开剧透评价</summary>
+                <div class="trpg-spoiler-content">
+                    {{ .spoiler | markdownify }}
+                </div>
+            </details>
+            {{ end }}
+            
+        </div>
+        {{ end }}
+    </div>
+</section>
+
+<!-- 专属 CSS 样式 -->
+<style>
+    .trpg-review-list {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+    .trpg-review-card {
+        background: var(--card-background);
+        border: 1px solid var(--card-separator-color);
+        border-radius: var(--card-border-radius);
+        padding: 24px;
+        /* 核心：把基础字号统一调到 1.15rem */
+        font-size: 1.25rem; 
+        box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+    .trpg-review-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        border-bottom: 1px dashed var(--card-separator-color);
+        padding-bottom: 12px;
+    }
+    .trpg-title {
+        font-weight: bold;
+        font-size: 1.4rem;
+        color: var(--card-text-color-main);
+    }
+    .trpg-rating {
+        font-size: 1.2rem;
+        color: var(--accent-color-darker);
+        font-weight: bold;
+    }
+    .trpg-tags {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+    }
+    .trpg-tag {
+        font-size: 0.9rem;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-weight: 500;
+    }
+    .system-tag {
+        background: var(--body-background);
+        color: var(--card-text-color-secondary);
+        border: 1px solid var(--card-separator-color);
+    }
+    .persp-kp { background: #e8f0fe; color: #1a73e8; }
+    .persp-pl { background: #e6f4ea; color: #137333; }
+    .persp-both { background: #fef7e0; color: #b06000; }
+    
+    [data-scheme="dark"] .persp-kp { background: rgba(26, 115, 232, 0.2); color: #8ab4f8; }
+    [data-scheme="dark"] .persp-pl { background: rgba(19, 115, 51, 0.2); color: #81c995; }
+    [data-scheme="dark"] .persp-both { background: rgba(176, 96, 0, 0.2); color: #fdd663; }
+
+    /* 无剧透内容 */
+    .trpg-summary {
+        color: var(--card-text-color-main);
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    /* 剧透折叠区样式 */
+    .trpg-details {
+        margin-top: 16px;
+        background: rgba(255, 193, 7, 0.08);
+        border-radius: 6px;
+        padding: 16px;
+    }
+    .trpg-details summary {
+        cursor: pointer;
+        color: #b06000;
+        font-size: 1.15rem; /* 折叠按钮字号与正文一致 */
+        font-weight: bold;
+        outline: none;
+        user-select: none;
+    }
+    [data-scheme="dark"] .trpg-details { background: rgba(255, 193, 7, 0.05); }
+    [data-scheme="dark"] .trpg-details summary { color: #fdd663; }
+    
+    .trpg-details summary:hover {
+        text-decoration: underline;
+    }
+    
+    /* 剧透展开后的内容 */
+    .trpg-spoiler-content {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px dashed rgba(255, 193, 7, 0.3);
+        color: var(--card-text-color-main); /* 颜色改为正常主色，不再发灰 */
+        line-height: 1.8;
+    }
+
+    /* Markdown 段落间距 */
+    .trpg-summary p, 
+    .trpg-spoiler-content p {
+        margin-top: 0;
+        margin-bottom: 1em;
+    }
+    .trpg-summary p:last-child, 
+    .trpg-spoiler-content p:last-child {
+        margin-bottom: 0;
+    }
+</style>
