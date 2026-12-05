@@ -26,7 +26,7 @@
             
             <!-- 无剧透短评（直接显示） -->
            <div class="trpg-summary">
-    {{ .summary | markdownify }}
+    {{ .summary }}
 </div>
 
 
@@ -35,7 +35,7 @@
             <details class="trpg-details">
                 <summary>⚠️ 展开剧透评价</summary>
                 <div class="trpg-spoiler-content">
-                    {{ .spoiler | markdownify }}
+                    {{ .spoiler }}
                 </div>
             </details>
             {{ end }}
@@ -109,6 +109,7 @@
         color: var(--card-text-color-main);
         line-height: 1.8;
         margin-bottom: 20px;
+        white-space: pre-wrap;
     }
 
     /* 剧透折叠区样式 */
@@ -140,6 +141,7 @@
         border-top: 1px dashed rgba(255, 193, 7, 0.3);
         color: var(--card-text-color-main); /* 颜色改为正常主色，不再发灰 */
         line-height: 1.8;
+        white-space: pre-wrap;
     }
 
     /* Markdown 段落间距 */
